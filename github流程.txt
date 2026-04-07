@@ -1,0 +1,67 @@
+github流程
+1. 派生一个项目
+2. 从 master 分支创建一个新分支
+3. 提交一些修改来改进项目
+4. 将这个分支推送到 GitHub 上
+5. 创建一个拉取请求
+6. 讨论，根据实际情况继续修改
+7. 项目的拥有者合并或关闭你的拉取请求
+8. 将更新后的 master 分支同步到你的派生中
+
+
+echo "print('Hello GitHub!')" > main.py
+> 单个 > 代表“覆盖写入，双个 >> 代表“追加写入”
+
+远程克隆
+$ git clone https://github.com/libgit2/libgit2 mylibgit
+
+
+查看远程仓库
+在克隆的项目文件下 git remote 远程服务器的简写
+git remote -v 简写加URL
+
+添加远程仓库
+git remote add <shortname> <url> 
+
+从远程仓库中抓取与拉取
+git fetch 命令只会将数据下载到你的本地仓库——它并不会自动合并或修改你当前的工作
+git fetch shortname
+如果你使用 clone 命令克隆了一个仓库，命令会自动将其添加为远程仓库并默认以 “origin” 为简写。 所以，git fetch origin
+现在你可以在命令行中使用字符串 shortname 来代替整个 URL。 例如，如果你想拉取 Paul 的仓库中有但你没有的信息，可以运行 
+
+推送到远程仓库
+git push <remote> <branch>
+
+查看某个远程仓库
+git remote show <remote>
+
+远程仓库的重命名与移除
+git remote rename <oldname><new>
+
+移除一个远程仓库
+git remote remove <remote-name>或 git remote rm<>
+
+新分支的第一次云端之旅 ➔ 需要全套装备：git push -u origin <分支名>
+老分支的日常推送 ➔ 极简模式：git push
+
+命令： git push origin <分支名>
+适用场景： 你想把当前代码推送到云端的某个特定分支，但不想建立长期的默认绑定关系。
+
+git push origin --delete <分支名>
+
+从无到有”的克隆（Clone），和“增量同步”的拉取（Pull）
+git clone https://github.com/用户名/仓库名.git
+在终端进入你的项目文件夹，确保自己在对应的分支上，然后输入：git pull
+git pull 其实是两个底层命令的组合拳（git fetch + git merge）
+
+当你只敲入简单的 git pull 这两个单词时，Git 其实是在“偷懒”。它之所以知道去哪里拉取代码，是因为你之前用过带有 -u 参数的命令（比如 git push -u origin main），给这个分支设定了“默认上游（Upstream）”。
+如果你没有提前建立这种关联，单纯敲 git pull 会报错。这时候你必须把命令写全：
+git pull origin <分支名>（这等同于告诉 Git：“去 origin 仓库把某个分支的代码拉下来，跟我现在的分支合并。”）
+
+默认情况下，仅仅敲击 git fetch，它会去获取远程仓库（通常是 origin）里所有分支的最新情报和更新记录
+虽然它获取了所有分支的信息，但它绝对不是把整个项目的代码重新下载一遍！Git 底层是非常聪明的，它会对比本地和云端的差异，只下载你本地缺失的那部分“增量包”（压缩后的变动历史）。所以即使是获取全部，通常速度也很快，也不会占用你很多硬盘空间。
+如果你是个完美主义者，或者项目实在太大，你确实可以告诉 Git：“我只要这一个分支的数据，其他的别管！”
+git fetch origin <特定分支名>
+
+git push -f origin main
+-f 清除覆盖GitHub上内容force

@@ -1,0 +1,104 @@
+git可以分为：工作目录-暂存区-git目录（仓库）。理解：暂存区（下个版本蓝图，可一点点改，添加删除），git目录（最终版本）
+文件的状态：<未追踪>和已追踪（未修改，<已修改未暂存>，<已经暂存>，已提交）。<>的是status显示出来的，这三个状态就能表示所有
+
+命令行指令
+cd 文件地址  cd ..返回上一级。  cat <file> 查看文件内容。  rm <file>删除文件  mv 移动文件
+
+初始化环境变量
+$ git config --global user.name "John Doe"
+$ git config --global user.email johndoe@example.com
+
+初始化一个git仓库
+$ git init
+
+远程克隆
+$ git clone https://github.com/libgit2/libgit2 mylibgit
+
+查看状态
+git status
+git status -short/-s
+
+放入暂存区
+git add <file>际上是在执行“替换/更新”操作
+git add *  添加所有
+
+忽略的文件，即git不追踪，也不显示它的状态
+新建文件夹.gitignore里面放一些忽略文件
+
+提交暂存区
+git commit
+git commit -m "提交注释"
+跳过使用暂存区域，给 git commit 加上 -a 选项。Git 会自动把所有已经跟踪过（tracked）的文件的修改先执行一次 add，再进行提交。
+
+移除文件
+rm 手动删除或移除也是一种改变，状态变成已修改未暂存。要走一遍流程
+git rm  删除文件，直接进入暂存状态
+
+移动文件
+mv 能实现重命名，移动
+git mv 移动文件，直接进入暂存状态
+
+查看提交历史
+git log 
+-p 或 --patch ，它会显示每次提交所引入的差异（按 补丁 的格式输出）
+可以限制显示的日志条目数量，例如使用 -2 选项来只显示最近的两次提交
+比如你想看到每次提交的简略统计信息，可以使用 --stat 选项
+git log --pretty=oneline  一行显示
+
+撤消操作
+有时候我们提交完了才发现漏掉了几个文件没有添加，或者提交信息写错了。 此时，可以运行带有 --amend 选项的提交命令来重新提交
+git commit --amend
+当你在修补最后的提交时，与其说是修复旧提交，倒不如说是完全用一个 新的提交 替换旧的提交， 理解这一点非常重要。从效果上来说，就像是旧有的提交从未存在过一样，它并不会出现在仓库的历史中。
+
+撤消暂存的文件
+git restore --staged <file>  回到已修改未提交状态
+
+撤消修改
+git restore <file>
+
+
+远程克隆
+$ git clone https://github.com/libgit2/libgit2 mylibgit
+
+
+查看远程仓库
+在克隆的项目文件下 git remote 远程服务器的简写
+git remote -v 简写加URL
+
+添加远程仓库
+git remote add <shortname> <url> 
+
+从远程仓库中抓取与拉取
+git fetch 命令只会将数据下载到你的本地仓库——它并不会自动合并或修改你当前的工作
+git fetch shortname
+如果你使用 clone 命令克隆了一个仓库，命令会自动将其添加为远程仓库并默认以 “origin” 为简写。 所以，git fetch origin
+现在你可以在命令行中使用字符串 shortname 来代替整个 URL。 例如，如果你想拉取 Paul 的仓库中有但你没有的信息，可以运行 
+
+推送到远程仓库
+git push <remote> <branch>
+
+查看某个远程仓库
+git remote show <remote>
+
+远程仓库的重命名与移除
+git remote rename <oldname><new>
+
+移除一个远程仓库
+git remote remove <remote-name>或 git remote rm<>
+
+创建标签
+$ git tag -a v1.4 -m "my version 1.4"  附注标签
+通过使用 git show 命令可以看到标签信息和与之对应的提交信息
+git tag v1.4-lw  轻量标签
+这将会把所有不在远程仓库服务器上的标签全部传送到那里
+git push origin --tags
+
+Vim 编辑器 的界面
+第一步：输入你的消息。第二步：保存并退出 (关键)：按下键盘左上角的 Esc 键，输入冒号和两个字母：:wq，按下 Enter (回车)。
+按下 Esc。输入 :q!（表示强制退出，不保存）。按下 Enter。
+
+删除标签
+git tag -d <tagname>
+
+Git 别名
+$ git config --global alias.ci commit这意味着，当要输入 git commit 时，只需要输入 git ci
